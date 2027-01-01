@@ -4,8 +4,8 @@ on:
   push:
     branches: ['main']
   pull_request:
-    paths:
-      - "!docs/**"
+    paths-ignore:
+      - "docs/**"
 
 permissions:
   contents: read
@@ -58,7 +58,7 @@ jobs:
   build_and_test_packages:
     name: Build and test
     needs: [list_ts_packages]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     strategy:
       fail-fast: false
       matrix:
